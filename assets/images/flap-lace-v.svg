@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 420" fill="none" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <!-- 3D sculptural raised tone-on-tone burgundy lace emboss filter -->
+    <filter id="vLaceEmboss" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="-1" dy="-1" stdDeviation="0.8" flood-color="#7F3542" flood-opacity="0.72" />
+      <feDropShadow dx="1.8" dy="2.4" stdDeviation="1.7" flood-color="#120205" flood-opacity="0.9" />
+    </filter>
+    <radialGradient id="microGold" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F7E3A3" />
+      <stop offset="55%" stop-color="#C8A252" />
+      <stop offset="100%" stop-color="#8E6B28" />
+    </radialGradient>
+    <linearGradient id="goldStem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C67E" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#C8A252" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#8E6B28" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping asymmetrical couture floral lace cascading down the V-flap toward the center seal -->
+  <g filter="url(#vLaceEmboss)" stroke="#5E232F" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left major swirling baroque floral lace bough -->
+    <path d="M56 14 C86 64 98 118 144 166 C180 202 204 252 214 338" stroke-width="2.6" fill="none" />
+    <path d="M104 96 C64 82 40 50 34 18" stroke-width="1.8" fill="none" />
+    <path d="M138 158 C184 146 218 118 228 74" stroke-width="1.6" fill="none" />
+    <path d="M174 218 C142 228 134 260 164 282" stroke-width="1.7" fill="none" />
+
+    <!-- Sculptural embossed chrysanthemum / peony lace bloom (Upper-Left Focal Flower) -->
+    <g transform="translate(142 152)">
+      <!-- Outer lace petals -->
+      <path d="M0 -56 C16 -42 18 -18 0 0 C-18 -18 -16 -42 0 -56 Z" fill="#471620" stroke-width="1.5" />
+      <path d="M0 56 C16 42 18 18 0 0 C-18 18 -16 42 0 56 Z" fill="#471620" stroke-width="1.5" />
+      <path d="M-56 0 C-42 -16 -18 -18 0 0 C-18 18 -42 16 -56 0 Z" fill="#471620" stroke-width="1.5" />
+      <path d="M56 0 C42 -16 18 -18 0 0 C18 18 42 16 56 0 Z" fill="#471620" stroke-width="1.5" />
+      <path d="M-40 -40 C-18 -38 -8 -22 0 0 C-22 -8 -38 -18 -40 -40 Z" fill="#41131D" stroke-width="1.4" />
+      <path d="M40 -40 C18 -38 8 -22 0 0 C22 -8 38 -18 40 -40 Z" fill="#41131D" stroke-width="1.4" />
+      <path d="M-40 40 C-18 38 -8 22 0 0 C-22 8 -38 18 -40 40 Z" fill="#41131D" stroke-width="1.4" />
+      <path d="M40 40 C18 38 8 22 0 0 C22 8 38 18 40 40 Z" fill="#41131D" stroke-width="1.4" />
+      <!-- Mid-tier ruffled petals -->
+      <circle cx="0" cy="0" r="32" stroke="#692835" stroke-width="1.1" stroke-dasharray="3.5 3.5" fill="none" />
+      <path d="M0 -26 C9 -18 9 -7 0 0 C-9 -7 -9 -18 0 -26 Z" fill="#521B26" stroke-width="1.2" />
+      <path d="M0 26 C9 18 9 7 0 0 C-9 7 -9 18 0 26 Z" fill="#521B26" stroke-width="1.2" />
+      <path d="M-26 0 C-18 -9 -7 -9 0 0 C-7 9 -18 9 -26 0 Z" fill="#521B26" stroke-width="1.2" />
+      <path d="M26 0 C18 -9 7 -9 0 0 C7 9 18 9 26 0 Z" fill="#521B26" stroke-width="1.2" />
+      <circle cx="0" cy="0" r="9.5" fill="#4A1722" stroke="#75303E" stroke-width="1.3" />
+    </g>
+
+    <!-- Right graceful baroque lace scrolling vine & filigree fern frond -->
+    <path d="M388 16 C356 64 334 114 300 162 C264 214 236 258 224 342" stroke-width="2.5" fill="none" />
+    <path d="M352 72 C314 58 282 78 272 114 C264 144 282 170 306 160" stroke-width="1.8" fill="none" />
+    <path d="M312 146 C276 142 246 168 238 206 C232 232 252 254 276 238" stroke-width="1.7" fill="none" />
+    <path d="M276 218 C242 224 212 252 204 294" stroke-width="1.9" fill="none" />
+
+    <!-- Embossed baroque lace leaf medallions along right branch -->
+    <path d="M364 46 C340 34 320 44 316 64 C338 66 356 58 364 46 Z" fill="#461520" stroke-width="1.2" />
+    <path d="M342 94 C318 86 298 98 296 118 C318 118 334 108 342 94 Z" fill="#461520" stroke-width="1.2" />
+    <path d="M312 146 C288 140 270 154 270 174 C292 172 306 160 312 146 Z" fill="#461520" stroke-width="1.2" />
+    <path d="M286 196 C264 194 248 208 250 228 C270 224 282 212 286 196 Z" fill="#461520" stroke-width="1.2" />
+
+    <!-- Embossed lace scalloped filigree scrolls upper-left & apex -->
+    <path d="M88 30 C122 22 148 42 140 72 C132 94 106 96 96 78 C88 64 102 48 118 54" stroke-width="1.6" fill="none" />
+    <path d="M186 238 C210 218 242 220 256 246 C266 266 248 288 228 282" stroke-width="1.8" fill="none" />
+    <path d="M196 312 C210 288 232 288 244 314 C232 336 212 338 196 312 Z" fill="#461520" stroke-width="1.3" />
+    <!-- Delicate lace dotted outlines -->
+    <path d="M72 22 C108 78 136 130 182 194" stroke="#6F2B38" stroke-width="1.1" stroke-dasharray="2.5 5" fill="none" />
+    <path d="M372 26 C336 86 302 144 256 206" stroke="#6F2B38" stroke-width="1.1" stroke-dasharray="2.5 5" fill="none" />
+  </g>
+
+  <!-- Subtle gilded metallic stem catchlights -->
+  <g stroke="url(#goldStem)" stroke-width="1.15" stroke-linecap="round" fill="none">
+    <path d="M358 58 C332 108 302 154 268 198" />
+    <path d="M190 236 C216 216 246 222 256 248" />
+    <path d="M114 114 C138 138 158 164 176 192" />
+  </g>
+
+  <!-- Sparse antique metallic gold micro-dust specks & microbeads -->
+  <g fill="url(#microGold)">
+    <circle cx="142" cy="152" r="2.6" />
+    <circle cx="132" cy="144" r="1.4" />
+    <circle cx="152" cy="160" r="1.5" />
+    <circle cx="96" cy="48" r="1.8" />
+    <circle cx="118" cy="64" r="1.3" />
+    <circle cx="164" cy="96" r="1.4" opacity="0.85" />
+    <circle cx="192" cy="128" r="1.2" opacity="0.78" />
+    <circle cx="212" cy="92" r="1.1" opacity="0.7" />
+    <circle cx="112" cy="186" r="1.5" />
+    <circle cx="168" cy="212" r="1.7" />
+    <circle cx="194" cy="242" r="1.4" />
+    <circle cx="220" cy="276" r="1.8" />
+    <circle cx="220" cy="316" r="1.6" />
+    <circle cx="362" cy="44" r="1.9" />
+    <circle cx="338" cy="88" r="1.6" />
+    <circle cx="316" cy="134" r="1.8" />
+    <circle cx="294" cy="176" r="1.5" />
+    <circle cx="268" cy="216" r="1.6" />
+    <circle cx="246" cy="256" r="1.3" />
+    <circle cx="272" cy="108" r="1.2" opacity="0.78" />
+    <circle cx="244" cy="154" r="1.1" opacity="0.72" />
+    <circle cx="322" cy="52" r="1.1" opacity="0.75" />
+    <circle cx="178" cy="168" r="1.2" opacity="0.82" />
+    <circle cx="204" cy="210" r="1.1" opacity="0.74" />
+    <circle cx="234" cy="296" r="1.2" opacity="0.82" />
+    <circle cx="188" cy="274" r="1.0" opacity="0.68" />
+  </g>
+</svg>

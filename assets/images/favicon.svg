@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="favWax" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#5B1B26" />
+      <stop offset="55%" stop-color="#3B1219" />
+      <stop offset="100%" stop-color="#22070B" />
+    </radialGradient>
+    <linearGradient id="favGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C67E" />
+      <stop offset="50%" stop-color="#C8A252" />
+      <stop offset="100%" stop-color="#8E6B28" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#favWax)" />
+  <rect x="4" y="4" width="56" height="56" rx="11" stroke="url(#favGold)" stroke-opacity="0.65" stroke-width="1.2" />
+  <g transform="translate(32 32)" stroke="url(#favGold)" stroke-width="1.5" fill="#C8A252" fill-opacity="0.16">
+    <rect x="-12" y="-12" width="24" height="24" />
+    <rect x="-12" y="-12" width="24" height="24" transform="rotate(45)" />
+    <circle cx="0" cy="0" r="4" fill="#E5C67E" stroke="none" />
+  </g>
+</svg>

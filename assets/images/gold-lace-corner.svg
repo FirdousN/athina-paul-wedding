@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="foilCornerGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C67E" />
+      <stop offset="52%" stop-color="#C8A252" />
+      <stop offset="100%" stop-color="#8E6B28" />
+    </linearGradient>
+  </defs>
+  <g stroke="url(#foilCornerGrad)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Embossed foil double corner border -->
+    <path d="M10 150 L10 10 L150 10" stroke-width="1.35" stroke-opacity="0.82" />
+    <path d="M18 134 L18 18 L134 18" stroke-width="0.75" stroke-opacity="0.52" />
+    <!-- Baroque filigree scrollwork -->
+    <path d="M18 18 C40 19 60 28 76 18 C88 11 102 14 114 22" stroke-width="1.05" stroke-opacity="0.78" />
+    <path d="M18 18 C19 40 28 60 18 76 C11 88 14 102 22 114" stroke-width="1.05" stroke-opacity="0.78" />
+    <path d="M22 22 C44 36 52 44 64 64" stroke-width="0.95" stroke-opacity="0.65" />
+    <!-- Filigree curls & petals -->
+    <path d="M36 22 C44 32 56 34 64 26 C56 22 46 21 36 22 Z" fill="#C8A252" fill-opacity="0.16" stroke-width="0.85" />
+    <path d="M22 36 C32 44 34 56 26 64 C22 56 21 46 22 36 Z" fill="#C8A252" fill-opacity="0.16" stroke-width="0.85" />
+    <path d="M36 36 C48 34 56 40 56 50 C46 50 38 44 36 36 Z" fill="#E5C67E" fill-opacity="0.18" stroke-width="0.85" />
+    <path d="M36 36 C34 48 40 56 50 56 C50 46 44 38 36 36 Z" fill="#E5C67E" fill-opacity="0.18" stroke-width="0.85" />
+    <!-- Delicate micro gold-dust accents -->
+    <circle cx="24" cy="24" r="2.2" fill="#E5C67E" stroke="none" />
+    <circle cx="82" cy="23" r="1.4" fill="#C8A252" stroke="none" />
+    <circle cx="23" cy="82" r="1.4" fill="#C8A252" stroke="none" />
+    <circle cx="68" cy="68" r="1.5" fill="#C8A252" stroke="none" />
+    <circle cx="122" cy="18" r="1.2" fill="#E5C67E" fill-opacity="0.75" stroke="none" />
+    <circle cx="18" cy="122" r="1.2" fill="#E5C67E" fill-opacity="0.75" stroke="none" />
+  </g>
+</svg>
