@@ -1,63 +1,44 @@
-# Interactive Muslim Wedding Invitation Website
+# Interactive Christian Wedding Invitation — Athina P.V. & Paul Mathew
 
-A static, single-page Muslim wedding invitation built exclusively with **HTML5, CSS3, and Vanilla JavaScript** — styled in **deep oxblood burgundy handmade cotton cardstock, translucent frosted vellum, warm blush-cream parchment, dried baby's breath botanicals, and antique brass gold**, ready for direct deployment on **GitHub Pages** with zero build tools, zero backend, and zero paid services.
+A static, single-page Christian wedding invitation built exclusively with **HTML5, CSS3, and Vanilla JavaScript** — styled in **deep oxblood burgundy embossed floral lace cardstock (`#3B1219` / `#280A0F`), warm creamy beige parchment (`#F7F0E4` / `#EFE3D0`), and antique metallic gold (`#E5C67E` / `#C8A252` / `#8E6B28`)**, ready for direct deployment on **GitHub Pages** with zero build tools, zero backend, and zero paid services.
+
+## Wedding Details
+
+- **Bride:** Athina P.V. — Puthussery (H), Mookkanoor, Near Koottala Temple
+- **Groom:** Paul Mathew — Son of Mathew Kurian & Dhanya Mathew
+- **Date:** Wednesday, 13 January 2027
+- **Venue:** St. Mary’s Forane Church, Mookkanoor
 
 ## Features
 
-- **3-Stage Interactive Vertical Pocketfold & Vellum Opening**
-  - **Stage 1 (Sealed Burgundy & Vellum Folio)**: Vertical textured deep-burgundy angled pocketfold flap, translucent frosted vellum cover veil, dried baby's breath sprigs, antique-brass monogram wax seal (`G | B`), Bismillah calligraphy, and *"Tap to Open Your Invitation"* prompt concealing details until opened.
-  - **Stage 2 (Multi-Layer Unfolding Choreography)**: Antique gold wax seal lifts and glides smoothly onto the left pocketfold clasp as the right frosted vellum sheet hinges open in 3D, diagonal sheer vellum ribbons part outward, and the warm handmade blush-cream invitation card with oversized date watermark illuminates underneath.
-  - **Stage 3 (Complete Editorial SPA Invitation)**: Seamless transition into the full single-page invitation — preserving the iconic burgundy pocketfold + sheer vellum + baby's breath + wax seal framing in the hero (tapping the wax seal or any Replay control folds the invitation shut so guests can experience the opening again).
-- **Verified Quranic & Arabic Content**
-  - Classical Arabic calligraphy (`Amiri` & `Scheherazade New`) with proper RTL rendering (`lang="ar" dir="rtl"`).
-  - Verified Bismillah (`بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ`).
-  - Verified **Surah Ar-Rum (30:21)** with accurate Sahih International English translation.
-  - Verified Prophetic marriage blessing (*Sunan Abi Dawud 2130*) displayed automatically on the wedding day.
+- **3-Stage Interactive 4-Way Embossed Lace Envelope Opening**
+  - **Stage 1 (Sealed Burgundy Envelope)**: 4-way triangular embossed burgundy floral lace flaps, centered glossy burgundy wax seal with raised antique-gold monogram (`A & P`), ornate antique-gold Christian cross & *"Praise the Lord"* header, and *"Tap the Seal to Open"* prompt.
+  - **Stage 2 (Multi-Layer Unfolding Choreography)**: Wax seal lifts cleanly as all four embossed lace flaps fold outward in 3D, revealing the warm creamy beige invitation card with stacked date watermark (`13 / 01 / 27`) underneath.
+  - **Stage 3 (Complete Editorial SPA Invitation)**: Seamless transition into the full single-page invitation — tapping the top crest wax seal or any Replay button folds the envelope shut so guests can experience the opening again.
+- **Christian Wedding Theme & Holy Scripture**
+  - Ornate antique-gold Christian cross crests, cross filigree dividers, and Christian cross favicon.
+  - **Gospel of Mark (10:7–9)** scripture centerpiece, **Psalm 118:24** wedding-day celebration banner, and **1 Corinthians 13:8** footer blessing.
 - **Live Wedding Countdown**
-  - Displays live Days, Hours, Minutes, and Seconds in clearly labeled Preview Mode while `weddingDateISO` is unconfigured.
+  - Displays live Days, Hours, Minutes, and Seconds until January 13, 2027.
   - Automatically displays a wedding-day celebration banner once the countdown ends (preview anytime via `?preview=wedding-day`).
 - **Interactive Details, Venue, Optional Music & Sharing**
-  - Structured ceremony details, Google Maps directions link (once configured), one-click **Copy Venue Address**, and **Add to Google Calendar**.
+  - Structured Holy Matrimony ceremony details, Bride’s residence & Groom’s family details, Google Maps directions to St. Mary’s Forane Church, Mookkanoor, one-click **Copy Venue Address**, and **Add to Google Calendar**.
   - Optional background music (`assets/music/wedding-ambient.m4a`) with Play/Pause and Mute/Unmute controls — never autoplays before explicit user interaction.
   - Web Share API with automatic clipboard + WhatsApp/Email fallback, touch-friendly mobile navigation, back-to-top button, and `prefers-reduced-motion` support.
 
-## Project Structure
+## Personalizing or Updating Details
 
-```text
-.
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── assets/
-│   ├── images/
-│   │   ├── babys-breath-sprig.svg
-│   │   ├── burgundy-cotton.jpg
-│   │   ├── favicon.svg
-│   │   ├── floral-corner.svg
-│   │   ├── islamic-pattern.svg
-│   │   └── parchment-botanical.jpg
-│   ├── music/
-│   │   └── wedding-ambient.m4a
-│   └── fonts/
-│       └── README.txt
-└── README.md
-```
-
-## Personalizing Your Wedding Details
-
-All placeholder details live in `WEDDING_CONFIG` at the top of [`js/script.js`](./js/script.js):
+All wedding details live in `WEDDING_CONFIG` at the top of [`js/script.js`](./js/script.js):
 
 1. **Couple & Wax Seal Monogram (`WEDDING_CONFIG.couple`)**:
-   - `groomName`, `groomShort`, `groomParents`, `groomFamily`
-   - `brideName`, `brideShort`, `brideParents`, `brideFamily`
-   - `monogram` (navigation bar) and `waxLeft` / `waxRight` (stamped on the antique-gold wax seal)
-2. **Date, Time & Ghost Watermark (`WEDDING_CONFIG.event`)**:
-   - `dateDisplay`, `hijriDate`, `timeDisplay`, `scheduleNote`
-   - `weddingDateISO` (e.g., `'2026-12-20T11:30:00+05:30'`) — automatically powers the live countdown, Google Calendar invite, and stacked editorial `DD / MM / YY` parchment watermark!
+   - `brideName`, `brideShort`, `brideParents`, `brideAddress`, `brideFamily`, `brideFamilyNote`
+   - `groomName`, `groomShort`, `groomParents`, `groomFamily`, `groomFamilyNote`
+   - `monogram` (`A & P`) and `waxLeft` / `waxRight` (`A` / `P`)
+2. **Date, Time & Watermark (`WEDDING_CONFIG.event`)**:
+   - `dateDisplay`, `ceremonyLabel`, `timeDisplay` (leave empty or add exact ceremony hours like `'10:30 AM – 1:30 PM'`)
+   - `weddingDateISO` & `weddingEndISO` — power the live countdown, Google Calendar invite, and stacked editorial `13 / 01 / 27` watermark.
 3. **Venue & Directions (`WEDDING_CONFIG.venue`)**:
-   - `name`, `address`, `note`, and `mapsUrl`
+   - `name`, `displayFull`, `address`, `note`, and `mapsUrl`
 4. **Messages & Optional Music**:
    - Customize `WEDDING_CONFIG.messages` or replace `assets/music/wedding-ambient.m4a`.
 
@@ -67,5 +48,4 @@ All placeholder details live in `WEDDING_CONFIG` at the top of [`js/script.js`](
 2. In your GitHub repository, open **Settings → Pages**.
 3. Under **Source**, choose **Deploy from a branch**, select **`main`** and **`/ (root)`**, and click **Save**.
 4. Visit `https://<your-username>.github.io/<repo-name>/` after 1–2 minutes.
-# Nehida_wedding_card
-# Red_theme_invitation
+# athina-paul-wedding
