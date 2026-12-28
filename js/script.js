@@ -1,69 +1,71 @@
 /**
- * Interactive Muslim Wedding Invitation — Modular Vanilla JavaScript
- * Deep Burgundy Velvet · Translucent Vellum · Blush Parchment · Antique Gold
+ * Interactive Christian Wedding Invitation — Modular Vanilla JavaScript
+ * Deep Oxblood Burgundy · Warm Creamy Beige · Antique Metallic Gold
  * Zero external dependencies · GitHub Pages compatible · Accessible
  *
  * HOW TO PERSONALIZE:
- * Update the placeholder values inside WEDDING_CONFIG below with your real
- * wedding information. All sections, wax seal monogram, editorial date
- * watermark, countdown, Google Maps directions, calendar invite, and share
- * links update automatically.
+ * Update the values inside WEDDING_CONFIG below to adjust any wedding
+ * information. All sections, wax seal monogram, editorial date watermark,
+ * countdown, Google Maps directions, calendar invite, and share links
+ * update automatically.
  */
 
 'use strict';
 
 /* ==========================================================================
-   1. CENTRALIZED WEDDING CONFIGURATION (PLACEHOLDERS UNTIL PROVIDED)
+   1. CENTRALIZED WEDDING CONFIGURATION
    ========================================================================== */
 
 const WEDDING_CONFIG = {
   couple: {
-    groomName: "[Groom's Full Name]",
-    groomShort: '[Groom]',
-    groomParents: "Son of [Groom's Parents' Names]",
-    brideName: "Nahida",
-    brideShort: '[Bride]',
-    brideParents: "Daughter of [Bride's Parents' Names]",
-    monogram: '[G & B]',
-    waxLeft: 'G',
-    waxRight: 'B',
-    groomFamily: "[Groom's Family Name]",
-    brideFamily: "[Bride's Family Name]"
+    brideName: 'Athina P.V.',
+    brideShort: 'Athina',
+    brideParents: 'Puthussery (H), Mookkanoor · Near Koottala Temple',
+    brideAddress: 'Puthussery (H), Mookkanoor, Near Koottala Temple',
+    brideFamily: 'Puthussery Family',
+    brideFamilyNote: 'Puthussery (H), Mookkanoor · Near Koottala Temple',
+
+    groomName: 'Paul Mathew',
+    groomShort: 'Paul',
+    groomParents: 'Son of Mathew Kurian & Dhanya Mathew',
+    groomFamily: 'Mathew Kurian & Dhanya Mathew',
+    groomFamilyNote: 'And Family',
+
+    monogram: 'A & P',
+    waxLeft: 'A',
+    waxRight: 'P'
   },
 
   event: {
-    // Display strings shown on the invitation (replace with actual details)
-    dateDisplay: '[Day, DD Month YYYY]',
-    hijriDate: '[Hijri Date — Optional]',
-    timeDisplay: '[Start Time – End Time]',
-    scheduleNote: '[Nikah Ceremony & Reception Details — Optional]',
+    dateDisplay: 'Wednesday, 13 January 2027',
+    ceremonyLabel: 'Holy Matrimony',
+    // Set an exact ceremony time string when confirmed (e.g. '10:30 AM – 1:30 PM').
+    // Leave empty to display the ceremony label cleanly without a placeholder time.
+    timeDisplay: '',
 
     // Stacked editorial ghost watermark numerals along the right edge
     // Automatically derived from weddingDateISO once configured (DD / MM / YY)
-    watermarkLines: ['DD', 'MM', 'YY'],
+    watermarkLines: ['13', '01', '27'],
 
-    // Set to an ISO-8601 date-time string once confirmed, e.g.:
-    // weddingDateISO: '2026-12-20T11:30:00+05:30',
-    // weddingEndISO:  '2026-12-20T15:00:00+05:30',
-    // Leave as null to keep the countdown in clearly labeled Preview Mode.
-    weddingDateISO: null,
-    weddingEndISO: null
+    // ISO-8601 date-time string powering live countdown & Google Calendar invite.
+    // Adjust the ceremony hour below once the exact church timing is finalized.
+    weddingDateISO: '2027-01-13T10:30:00+05:30',
+    weddingEndISO: '2027-01-13T14:00:00+05:30'
   },
 
   venue: {
-    name: '[Wedding Venue Name]',
-    address: '[Street Address, City, State, Postal Code]',
-    note: '[Parking Information or Landmark Directions — Optional]',
-    // Paste your Google Maps share link here once ready, e.g.:
-    // mapsUrl: 'https://maps.google.com/?q=...'
-    mapsUrl: ''
+    name: 'St. Mary’s Forane Church',
+    displayFull: 'St. Mary’s Forane Church, Mookkanoor',
+    address: 'Mookkanoor',
+    note: 'Join us in prayer and celebration as Athina & Paul exchange their wedding vows in Holy Matrimony.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Mookkanoor'
   },
 
   messages: {
     invitation:
-      'With immense gratitude to Allah (SWT) and the love of our families, we joyfully invite you to join us as we begin our new chapter together in marriage. Your gracious presence and heartfelt prayers (du’a) will make this blessed occasion truly unforgettable.',
+      'With grateful hearts to Almighty God and the blessings of our families, we joyfully invite you to share in our happiness as we unite in Holy Matrimony. Your gracious presence and heartfelt prayers will make this blessed occasion truly unforgettable.',
     closing:
-      'Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to welcoming you and sharing in the joy of this blessed day, Insha’Allah.'
+      'Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to welcoming you and sharing in the joy of this blessed day by the grace of God.'
   },
 
   audio: {
@@ -164,27 +166,35 @@ function resolveWatermarkLines() {
 
 function populateInvitationContent() {
   const [wm1, wm2, wm3] = resolveWatermarkLines();
+  const hasTime = Boolean(WEDDING_CONFIG.event.timeDisplay && WEDDING_CONFIG.event.timeDisplay.trim());
+  const eventSubDisplay = hasTime
+    ? WEDDING_CONFIG.event.timeDisplay
+    : WEDDING_CONFIG.event.ceremonyLabel;
 
   const fieldMap = {
     monogram: WEDDING_CONFIG.couple.monogram,
     waxLeft: WEDDING_CONFIG.couple.waxLeft,
     waxRight: WEDDING_CONFIG.couple.waxRight,
-    groomName: WEDDING_CONFIG.couple.groomName,
-    groomShort: WEDDING_CONFIG.couple.groomShort,
-    groomParents: WEDDING_CONFIG.couple.groomParents,
     brideName: WEDDING_CONFIG.couple.brideName,
     brideShort: WEDDING_CONFIG.couple.brideShort,
     brideParents: WEDDING_CONFIG.couple.brideParents,
-    groomFamily: WEDDING_CONFIG.couple.groomFamily,
+    brideAddress: WEDDING_CONFIG.couple.brideAddress,
     brideFamily: WEDDING_CONFIG.couple.brideFamily,
+    brideFamilyNote: WEDDING_CONFIG.couple.brideFamilyNote,
+    groomName: WEDDING_CONFIG.couple.groomName,
+    groomShort: WEDDING_CONFIG.couple.groomShort,
+    groomParents: WEDDING_CONFIG.couple.groomParents,
+    groomFamily: WEDDING_CONFIG.couple.groomFamily,
+    groomFamilyNote: WEDDING_CONFIG.couple.groomFamilyNote,
     dateDisplay: WEDDING_CONFIG.event.dateDisplay,
-    hijriDate: WEDDING_CONFIG.event.hijriDate,
+    ceremonyLabel: WEDDING_CONFIG.event.ceremonyLabel,
     timeDisplay: WEDDING_CONFIG.event.timeDisplay,
-    scheduleNote: WEDDING_CONFIG.event.scheduleNote,
+    eventSubDisplay,
     watermarkLine1: wm1,
     watermarkLine2: wm2,
     watermarkLine3: wm3,
     venueName: WEDDING_CONFIG.venue.name,
+    venueDisplayFull: WEDDING_CONFIG.venue.displayFull,
     venueAddress: WEDDING_CONFIG.venue.address,
     venueNote: WEDDING_CONFIG.venue.note,
     invitationMessage: WEDDING_CONFIG.messages.invitation,
@@ -198,12 +208,18 @@ function populateInvitationContent() {
     }
   });
 
+  // Hide optional time detail row when no exact time string is configured
+  const timeRow = document.getElementById('detailTimeRow');
+  if (timeRow) {
+    timeRow.hidden = !hasTime;
+  }
+
   // Update page title only when real (non-placeholder) names are configured
   const hasRealNames =
-    !WEDDING_CONFIG.couple.groomName.startsWith('[') &&
-    !WEDDING_CONFIG.couple.brideName.startsWith('[');
+    !WEDDING_CONFIG.couple.brideName.startsWith('[') &&
+    !WEDDING_CONFIG.couple.groomName.startsWith('[');
   if (hasRealNames) {
-    document.title = `${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName} | Wedding Invitation`;
+    document.title = `${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName} | Wedding Invitation`;
   }
 }
 
@@ -705,10 +721,10 @@ const VenueAndShare = (() => {
 
       const params = new URLSearchParams({
         action: 'TEMPLATE',
-        text: `Wedding Celebration of ${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName}`,
+        text: `Holy Matrimony of ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName}`,
         dates: `${startUtc}/${endUtc}`,
         details: WEDDING_CONFIG.messages.invitation,
-        location: `${WEDDING_CONFIG.venue.name}, ${WEDDING_CONFIG.venue.address}`
+        location: WEDDING_CONFIG.venue.displayFull
       });
 
       window.open(
@@ -728,8 +744,8 @@ const VenueAndShare = (() => {
     const emailLink = document.getElementById('shareEmailLink');
 
     const canonicalUrl = getCanonicalUrl();
-    const shareTitle = `Wedding Invitation — ${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName}`;
-    const shareText = `Bismillah. You are warmly invited to the wedding celebration of ${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName}.`;
+    const shareTitle = `Wedding Invitation — ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName}`;
+    const shareText = `With the blessings of Almighty God, you are warmly invited to the Holy Matrimony of ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName} on ${WEDDING_CONFIG.event.dateDisplay} at ${WEDDING_CONFIG.venue.displayFull}.`;
 
     if (whatsappLink) {
       whatsappLink.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${canonicalUrl}`)}`;

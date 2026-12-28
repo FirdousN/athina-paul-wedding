@@ -13,9 +13,13 @@
   </defs>
   <rect width="64" height="64" rx="14" fill="url(#favWax)" />
   <rect x="4" y="4" width="56" height="56" rx="11" stroke="url(#favGold)" stroke-opacity="0.65" stroke-width="1.2" />
-  <g transform="translate(32 32)" stroke="url(#favGold)" stroke-width="1.5" fill="#C8A252" fill-opacity="0.16">
-    <rect x="-12" y="-12" width="24" height="24" />
-    <rect x="-12" y="-12" width="24" height="24" transform="rotate(45)" />
-    <circle cx="0" cy="0" r="4" fill="#E5C67E" stroke="none" />
+  <g stroke="url(#favGold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 13 V51 M19 25 H45" stroke-width="2.6" />
+    <path d="M32 19.5 L37.5 25 L32 30.5 L26.5 25 Z" stroke-width="1" stroke-opacity="0.7" fill="#C8A252" fill-opacity="0.18" />
+    <circle cx="32" cy="13" r="2" fill="#E5C67E" stroke="none" />
+    <circle cx="32" cy="51" r="1.8" fill="#C8A252" stroke="none" />
+    <circle cx="19" cy="25" r="1.8" fill="#E5C67E" stroke="none" />
+    <circle cx="45" cy="25" r="1.8" fill="#E5C67E" stroke="none" />
+    <circle cx="32" cy="25" r="2.2" fill="#F6E2A4" stroke="none" />
   </g>
 </svg>
