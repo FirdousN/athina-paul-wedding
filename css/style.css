@@ -850,12 +850,12 @@ button {
   gap: 3px;
 }
 
-/* ---------- BOTTOM PROMPT & OPTIONAL MUSIC CHECKBOX ---------- */
+/* ---------- BOTTOM OPEN PROMPT ---------- */
 .env-cover-footer {
   position: absolute;
   left: 14px;
   right: 14px;
-  bottom: max(26px, env(safe-area-inset-bottom) + 18px);
+  bottom: max(30px, env(safe-area-inset-bottom) + 22px);
   z-index: 7;
   display: flex;
   flex-direction: column;
@@ -898,62 +898,6 @@ button {
 .btn-unseal-star {
   color: var(--gold-light);
   font-size: 0.82rem;
-}
-
-.music-opt-in {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 42px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: rgba(40, 10, 15, 0.78);
-  border: 1px solid rgba(200, 162, 82, 0.34);
-  cursor: pointer;
-  color: var(--cream-50);
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-  user-select: none;
-}
-
-.music-opt-in input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.music-opt-in-box {
-  position: relative;
-  width: 17px;
-  height: 17px;
-  border-radius: 4px;
-  border: 1.4px solid rgba(229, 198, 126, 0.84);
-  background: rgba(40, 10, 15, 0.68);
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.music-opt-in input:checked + .music-opt-in-box {
-  background: var(--gold-mid);
-  border-color: var(--gold-light);
-}
-
-.music-opt-in input:checked + .music-opt-in-box::after {
-  content: '';
-  position: absolute;
-  left: 4.5px;
-  top: 1.5px;
-  width: 5px;
-  height: 9px;
-  border: solid var(--burgundy-950);
-  border-width: 0 2px 2px 0;
-  transform: rotate(42deg);
-}
-
-.music-opt-in input:focus-visible + .music-opt-in-box {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 2px;
 }
 
 /* ==========================================================================
@@ -1070,11 +1014,11 @@ button {
 }
 
 .icon-btn--pill {
-  padding: 0 12px;
+  padding: 0 13px;
 }
 
 .icon-btn-label {
-  display: none;
+  display: inline;
   font-size: 0.69rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -1082,7 +1026,6 @@ button {
 }
 
 .icon-pause,
-.icon-volume-muted,
 .icon-menu-close {
   display: none;
 }
@@ -1098,19 +1041,6 @@ button {
 }
 
 #musicPlayBtn[aria-pressed='true'] .icon-pause {
-  display: block;
-}
-
-#musicMuteBtn[aria-pressed='true'] {
-  color: var(--cream-200);
-  border-color: rgba(200, 162, 82, 0.3);
-}
-
-#musicMuteBtn[aria-pressed='true'] .icon-volume-on {
-  display: none;
-}
-
-#musicMuteBtn[aria-pressed='true'] .icon-volume-muted {
   display: block;
 }
 
@@ -1384,38 +1314,60 @@ button {
 
 .hero-editorial-details {
   margin: 0 auto 26px;
-  padding: 18px 12px;
-  border-top: 1px solid rgba(200, 162, 82, 0.45);
-  border-bottom: 1px solid rgba(200, 162, 82, 0.45);
+  padding: 20px 10px;
+  border-top: 1px solid rgba(200, 162, 82, 0.48);
+  border-bottom: 1px solid rgba(200, 162, 82, 0.48);
+}
+
+.hero-dual-events {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-event-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
 }
 
-.hero-date-display {
+.hero-event-kicker {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 3.6vw, 1.48rem);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--ink-900);
-}
-
-.hero-time-display {
-  margin: 0;
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold-dark);
 }
 
-.hero-venue-display {
+.hero-event-date {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 3.8vw, 1.48rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: var(--ink-900);
+}
+
+.hero-event-meta {
   margin: 2px 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.06rem, 3vw, 1.28rem);
-  font-weight: 600;
-  color: var(--ink-900);
+  font-size: clamp(0.96rem, 2.7vw, 1.12rem);
+  font-style: italic;
+  line-height: 1.38;
+  color: var(--ink-700);
+}
+
+.hero-event-divider {
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(200, 162, 82, 0.72), transparent);
 }
 
 .hero-actions {
@@ -1625,6 +1577,26 @@ button {
   color: var(--cream-100);
 }
 
+.countdown-caption-tag {
+  font-style: italic;
+  color: var(--gold-light);
+  margin-right: 4px;
+}
+
+.countdown-stage-badge {
+  margin: 22px auto 0;
+  display: inline-block;
+  max-width: 620px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(200, 162, 82, 0.48);
+  background: rgba(40, 10, 15, 0.74);
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.6vw, 1.12rem);
+  font-style: italic;
+  color: var(--cream-100);
+}
+
 .dot-sep {
   margin: 0 8px;
   color: var(--gold-mid);
@@ -1814,10 +1786,28 @@ button {
   color: var(--ink-900);
 }
 
+.detail-row dd.detail-sub {
+  margin-top: 3px;
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--ink-600);
+}
+
 .panel-actions {
   margin-top: 26px;
   display: flex;
   justify-content: center;
+}
+
+.panel-actions--dual {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn--compact {
+  padding: 11px 18px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
 }
 
 .venue-eyebrow {
@@ -1841,6 +1831,20 @@ button {
   font-size: 0.92rem;
   line-height: 1.7;
   color: var(--cream-100);
+}
+
+.venue-date-pill {
+  margin: 0 auto 16px;
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(229, 198, 126, 0.45);
+  background: rgba(40, 10, 15, 0.56);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
 }
 
 .venue-note {
@@ -2164,6 +2168,20 @@ button {
 
   .royal-card {
     padding: 66px 40px 52px;
+  }
+
+  .hero-dual-events {
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .hero-event-divider {
+    width: 1px;
+    height: auto;
+    min-height: 76px;
+    margin: 4px 0;
+    background: linear-gradient(180deg, transparent, rgba(200, 162, 82, 0.72), transparent);
   }
 
   .parchment-frame {

@@ -1,19 +1,19 @@
 /**
- * Interactive Christian Wedding Invitation — Modular Vanilla JavaScript
+ * Interactive Christian Engagement & Marriage Invitation — Modular Vanilla JS
  * Deep Oxblood Burgundy · Warm Creamy Beige · Antique Metallic Gold
  * Zero external dependencies · GitHub Pages compatible · Accessible
  *
  * HOW TO PERSONALIZE:
- * Update the values inside WEDDING_CONFIG below to adjust any wedding
- * information. All sections, wax seal monogram, editorial date watermark,
- * countdown, Google Maps directions, calendar invite, and share links
- * update automatically.
+ * Update the values inside WEDDING_CONFIG below to adjust any details for the
+ * Engagement (Jan 13) or Marriage / Holy Matrimony (Jan 17). All sections, wax
+ * seal monogram, editorial date watermark, two-stage live countdown, Google
+ * Maps directions, Google Calendar invites, and share links update automatically.
  */
 
 'use strict';
 
 /* ==========================================================================
-   1. CENTRALIZED WEDDING CONFIGURATION
+   1. CENTRALIZED ENGAGEMENT & MARRIAGE CONFIGURATION
    ========================================================================== */
 
 const WEDDING_CONFIG = {
@@ -36,40 +36,62 @@ const WEDDING_CONFIG = {
     waxRight: 'P'
   },
 
-  event: {
-    dateDisplay: 'Wednesday, 13 January 2027',
-    ceremonyLabel: 'Holy Matrimony',
-    // Set an exact ceremony time string when confirmed (e.g. '10:30 AM – 1:30 PM').
-    // Leave empty to display the ceremony label cleanly without a placeholder time.
-    timeDisplay: '',
+  events: {
+    engagement: {
+      title: 'Engagement',
+      subtitle: 'Betrothal Ceremony',
+      dateDisplay: 'Wednesday, 13 January 2027',
+      shortDate: '13 January 2027',
+      compactDate: 'Wed, 13 Jan 2027',
+      dayLabel: 'Wednesday',
+      // Add exact Engagement time when confirmed, e.g. '10:30 AM – 1:30 PM'
+      timeDisplay: '',
+      venueName: 'St. Mary’s Forane Church',
+      venueFull: 'St. Mary’s Forane Church, Mookkanoor',
+      venueAddress: 'Mookkanoor',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Mookkanoor',
+      // ISO-8601 date-time for live countdown & Google Calendar
+      dateISO: '2027-01-13T10:30:00+05:30',
+      endISO: '2027-01-13T14:00:00+05:30'
+    },
 
-    // Stacked editorial ghost watermark numerals along the right edge
-    // Automatically derived from weddingDateISO once configured (DD / MM / YY)
-    watermarkLines: ['13', '01', '27'],
+    marriage: {
+      title: 'Marriage',
+      subtitle: 'Holy Matrimony',
+      dateDisplay: 'Sunday, 17 January 2027',
+      shortDate: '17 January 2027',
+      compactDate: 'Sun, 17 Jan 2027',
+      dayLabel: 'Sunday',
+      // Add exact Marriage time & church/venue once confirmed
+      timeDisplay: '',
+      venueFull: '',
+      // ISO-8601 date-time for automatic Stage-2 countdown & Google Calendar
+      dateISO: '2027-01-17T10:30:00+05:30',
+      endISO: '2027-01-17T14:00:00+05:30'
+    },
 
-    // ISO-8601 date-time string powering live countdown & Google Calendar invite.
-    // Adjust the ceremony hour below once the exact church timing is finalized.
-    weddingDateISO: '2027-01-13T10:30:00+05:30',
-    weddingEndISO: '2027-01-13T14:00:00+05:30'
+    // Stacked editorial ghost watermark numerals along the right edge (DD / MM / YY)
+    watermarkLines: ['13', '01', '27']
   },
 
   venue: {
     name: 'St. Mary’s Forane Church',
     displayFull: 'St. Mary’s Forane Church, Mookkanoor',
     address: 'Mookkanoor',
-    note: 'Join us in prayer and celebration as Athina & Paul exchange their wedding vows in Holy Matrimony.',
+    dateBadge: 'Wednesday, 13 January 2027 · Engagement',
+    note: 'Join us in prayer and joy at St. Mary’s Forane Church, Mookkanoor for the Engagement ceremony, and continue celebrating with us at our Marriage on Sunday, 17 January 2027.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Mookkanoor'
   },
 
   messages: {
     invitation:
-      'With grateful hearts to Almighty God and the blessings of our families, we joyfully invite you to share in our happiness as we unite in Holy Matrimony. Your gracious presence and heartfelt prayers will make this blessed occasion truly unforgettable.',
+      'With grateful hearts to Almighty God and the blessings of our families, we joyfully invite you to join us as we celebrate our Engagement on January 13 and unite in Holy Matrimony on January 17. Your gracious presence and heartfelt prayers will make both of these blessed occasions truly unforgettable.',
     closing:
-      'Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to welcoming you and sharing in the joy of this blessed day by the grace of God.'
+      'Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to welcoming you to our Engagement and Marriage celebrations by the grace of God.'
   },
 
   audio: {
-    defaultVolume: 0.45
+    defaultVolume: 0.65
   }
 };
 
@@ -154,22 +176,31 @@ function getCanonicalUrl() {
    ========================================================================== */
 
 function resolveWatermarkLines() {
-  const iso = WEDDING_CONFIG.event.weddingDateISO;
+  const engagementMs = Date.parse(WEDDING_CONFIG.events.engagement.dateISO || '');
+  const iso =
+    !Number.isNaN(engagementMs) && Date.now() >= engagementMs && WEDDING_CONFIG.events.marriage.dateISO
+      ? WEDDING_CONFIG.events.marriage.dateISO
+      : WEDDING_CONFIG.events.engagement.dateISO;
+
   if (iso) {
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
     if (match) {
       return [match[3], match[2], match[1].slice(2)];
     }
   }
-  return WEDDING_CONFIG.event.watermarkLines;
+  return WEDDING_CONFIG.events.watermarkLines;
 }
 
 function populateInvitationContent() {
   const [wm1, wm2, wm3] = resolveWatermarkLines();
-  const hasTime = Boolean(WEDDING_CONFIG.event.timeDisplay && WEDDING_CONFIG.event.timeDisplay.trim());
-  const eventSubDisplay = hasTime
-    ? WEDDING_CONFIG.event.timeDisplay
-    : WEDDING_CONFIG.event.ceremonyLabel;
+  const eng = WEDDING_CONFIG.events.engagement;
+  const mar = WEDDING_CONFIG.events.marriage;
+
+  const engParts = [eng.dayLabel, eng.timeDisplay, eng.venueFull].filter(Boolean);
+  const engDetailParts = [eng.timeDisplay, eng.venueFull].filter(Boolean);
+
+  const marParts = [mar.dayLabel, mar.timeDisplay, mar.venueFull || mar.subtitle].filter(Boolean);
+  const marDetailParts = [mar.timeDisplay, mar.venueFull || `${mar.subtitle} · Solemnization of Marriage`].filter(Boolean);
 
   const fieldMap = {
     monogram: WEDDING_CONFIG.couple.monogram,
@@ -186,16 +217,31 @@ function populateInvitationContent() {
     groomParents: WEDDING_CONFIG.couple.groomParents,
     groomFamily: WEDDING_CONFIG.couple.groomFamily,
     groomFamilyNote: WEDDING_CONFIG.couple.groomFamilyNote,
-    dateDisplay: WEDDING_CONFIG.event.dateDisplay,
-    ceremonyLabel: WEDDING_CONFIG.event.ceremonyLabel,
-    timeDisplay: WEDDING_CONFIG.event.timeDisplay,
-    eventSubDisplay,
+
+    engagementTitle: eng.title,
+    engagementDateShort: eng.shortDate,
+    engagementDateDisplay: eng.dateDisplay,
+    engagementCompactDate: eng.compactDate,
+    engagementMeta: engParts.join(' · '),
+    engagementDetailSub: engDetailParts.join(' · '),
+
+    marriageTitle: mar.title,
+    marriageDateShort: mar.shortDate,
+    marriageDateDisplay: mar.dateDisplay,
+    marriageCompactDate: mar.compactDate,
+    marriageMeta: marParts.join(' · '),
+    marriageDetailSub: marDetailParts.join(' · '),
+
+    footerDates: `${eng.title} · 13 Jan 2027  |  ${mar.title} · 17 Jan 2027`,
+
     watermarkLine1: wm1,
     watermarkLine2: wm2,
     watermarkLine3: wm3,
+
     venueName: WEDDING_CONFIG.venue.name,
     venueDisplayFull: WEDDING_CONFIG.venue.displayFull,
     venueAddress: WEDDING_CONFIG.venue.address,
+    venueDateBadge: WEDDING_CONFIG.venue.dateBadge,
     venueNote: WEDDING_CONFIG.venue.note,
     invitationMessage: WEDDING_CONFIG.messages.invitation,
     closingMessage: WEDDING_CONFIG.messages.closing
@@ -208,34 +254,29 @@ function populateInvitationContent() {
     }
   });
 
-  // Hide optional time detail row when no exact time string is configured
-  const timeRow = document.getElementById('detailTimeRow');
-  if (timeRow) {
-    timeRow.hidden = !hasTime;
-  }
-
   // Update page title only when real (non-placeholder) names are configured
   const hasRealNames =
     !WEDDING_CONFIG.couple.brideName.startsWith('[') &&
     !WEDDING_CONFIG.couple.groomName.startsWith('[');
   if (hasRealNames) {
-    document.title = `${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName} | Wedding Invitation`;
+    document.title = `${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName} | Engagement & Marriage Invitation`;
   }
 }
 
 /* ==========================================================================
-   4. OPTIONAL BACKGROUND MUSIC CONTROLLER (PLAY/PAUSE + MUTE/UNMUTE)
+   4. BACKGROUND MUSIC CONTROLLER (AUTO-PLAY BY DEFAULT + PAUSE/RESUME)
    ========================================================================== */
 
 const AudioController = (() => {
   const audioEl = document.getElementById('bgAudio');
   const playBtn = document.getElementById('musicPlayBtn');
   const playLabel = document.getElementById('musicPlayLabel');
-  const muteBtn = document.getElementById('musicMuteBtn');
 
   let isPlaying = false;
-  let isMuted = false;
+  let userPaused = false;
+  let pausedByVisibility = false;
   let usingFallbackSynth = false;
+  let unlockListenersAttached = false;
 
   // Lightweight Web Audio gentle ambient fallback if audio file cannot decode
   let audioCtx = null;
@@ -254,28 +295,18 @@ const AudioController = (() => {
       );
     }
     if (playLabel) {
-      playLabel.textContent = isPlaying ? 'Pause' : 'Music';
-    }
-    if (muteBtn) {
-      muteBtn.setAttribute('aria-pressed', String(isMuted));
-      muteBtn.setAttribute(
-        'aria-label',
-        isMuted ? 'Unmute background music' : 'Mute background music'
-      );
+      playLabel.textContent = isPlaying ? 'Pause' : 'Play';
     }
   }
 
   function startFallbackSynth() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) {
-      ToastManager.show('Background audio is unavailable in this browser.');
-      return false;
-    }
+    if (!AudioContextClass) return false;
 
     if (!audioCtx) {
       audioCtx = new AudioContextClass();
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = isMuted ? 0 : 0.14;
+      masterGain.gain.value = 0.14;
       masterGain.connect(audioCtx.destination);
     }
 
@@ -323,27 +354,96 @@ const AudioController = (() => {
     }
   }
 
-  async function play() {
-    if (isPlaying) return;
+  function removeUnlockListeners() {
+    if (!unlockListenersAttached) return;
+    unlockListenersAttached = false;
+    window.removeEventListener('pointerdown', handleFirstInteraction, true);
+    window.removeEventListener('touchstart', handleFirstInteraction, true);
+    window.removeEventListener('click', handleFirstInteraction, true);
+    window.removeEventListener('keydown', handleFirstInteraction, true);
+  }
+
+  function handleFirstInteraction(event) {
+    if (userPaused || isPlaying) {
+      removeUnlockListeners();
+      return;
+    }
+    // If the user explicitly clicked the Pause/Play button, let togglePlay handle it
+    if (playBtn && event && event.target && playBtn.contains(event.target)) {
+      removeUnlockListeners();
+      return;
+    }
+    play({ fromGesture: true });
+  }
+
+  function attachUnlockListeners() {
+    if (unlockListenersAttached) return;
+    unlockListenersAttached = true;
+    window.addEventListener('pointerdown', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('touchstart', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('click', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { capture: true, passive: true });
+  }
+
+  async function play(options = {}) {
+    const { fromGesture = true, force = false } = options;
+    if (isPlaying) return true;
+    if (userPaused && !force) return false;
+
+    if (force) {
+      userPaused = false;
+    }
 
     if (audioEl && !usingFallbackSynth) {
       audioEl.volume = WEDDING_CONFIG.audio.defaultVolume;
-      audioEl.muted = isMuted;
+      audioEl.muted = false;
       try {
-        await audioEl.play();
+        const playPromise = audioEl.play();
+        if (playPromise !== undefined) {
+          await playPromise;
+        }
         isPlaying = true;
+        removeUnlockListeners();
         updateUI();
-        return;
-      } catch (_err) {
-        // Fallback to gentle Web Audio synthesizer if codec/file unavailable
+        return true;
+      } catch (err) {
+        // Browser blocked autoplay prior to user interaction — keep real MP3 queued for first tap
+        if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+          attachUnlockListeners();
+          updateUI();
+          return false;
+        }
+        // Only fall back to synth if the audio file/codec itself failed after a real gesture
+        if (!fromGesture) {
+          attachUnlockListeners();
+          return false;
+        }
       }
     }
 
-    startFallbackSynth();
+    if (fromGesture) {
+      const ok = startFallbackSynth();
+      if (ok) removeUnlockListeners();
+      return ok;
+    }
+
+    attachUnlockListeners();
+    return false;
   }
 
-  function pause() {
-    if (!isPlaying) return;
+  function pause(options = {}) {
+    const { byUser = true } = options;
+    if (byUser) {
+      userPaused = true;
+      pausedByVisibility = false;
+      removeUnlockListeners();
+    }
+
+    if (!isPlaying) {
+      updateUI();
+      return;
+    }
+
     isPlaying = false;
 
     if (audioEl && !audioEl.paused) {
@@ -355,47 +455,51 @@ const AudioController = (() => {
 
   function togglePlay() {
     if (isPlaying) {
-      pause();
+      pause({ byUser: true });
     } else {
-      play();
+      play({ fromGesture: true, force: true });
     }
-  }
-
-  function toggleMute() {
-    isMuted = !isMuted;
-    if (audioEl) {
-      audioEl.muted = isMuted;
-    }
-    if (masterGain && audioCtx) {
-      masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.14, audioCtx.currentTime, 0.04);
-    }
-    updateUI();
-    ToastManager.show(isMuted ? 'Background music muted.' : 'Background music unmuted.', 2200);
   }
 
   function init() {
     if (audioEl) {
       audioEl.volume = WEDDING_CONFIG.audio.defaultVolume;
+      audioEl.addEventListener('play', () => {
+        isPlaying = true;
+        removeUnlockListeners();
+        updateUI();
+      });
+      audioEl.addEventListener('pause', () => {
+        if (!usingFallbackSynth) {
+          isPlaying = false;
+          updateUI();
+        }
+      });
     }
 
     if (playBtn) {
       playBtn.addEventListener('click', togglePlay);
     }
-    if (muteBtn) {
-      muteBtn.addEventListener('click', toggleMute);
-    }
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && isPlaying) {
-        pause();
+        pausedByVisibility = true;
+        pause({ byUser: false });
+      } else if (!document.hidden && pausedByVisibility && !userPaused) {
+        pausedByVisibility = false;
+        play({ fromGesture: false });
       }
     });
 
     window.addEventListener('pagehide', () => {
-      if (isPlaying) pause();
+      if (isPlaying) pause({ byUser: false });
     });
 
     updateUI();
+
+    // Attempt autoplay immediately on load; if browser restricts before first tap,
+    // music automatically starts the instant the guest taps the wax seal or page.
+    play({ fromGesture: false });
   }
 
   return { init, play, pause };
@@ -409,8 +513,6 @@ const EnvelopeExperience = (() => {
   const stage = document.getElementById('envelopeStage');
   const folio = document.getElementById('envelopeInteractive');
   const openBtn = document.getElementById('openEnvelopeBtn');
-  const musicOptIn = document.getElementById('openWithMusicToggle');
-  const musicOptInLabel = document.querySelector('.music-opt-in');
   const mainInvitation = document.getElementById('mainInvitation');
   const mainContent = document.getElementById('mainContent');
 
@@ -448,10 +550,8 @@ const EnvelopeExperience = (() => {
     state = 'opening';
     clearTimers();
 
-    // Only start background music if the visitor explicitly opted in
-    if (musicOptIn && musicOptIn.checked) {
-      AudioController.play();
-    }
+    // Background music is ON by default as soon as the guest opens the invitation
+    AudioController.play({ fromGesture: true, force: true });
 
     // Reduced-motion path: clean, calm immediate reveal
     if (prefersReducedMotion()) {
@@ -524,13 +624,6 @@ const EnvelopeExperience = (() => {
   }
 
   function init() {
-    // Prevent toggling the optional music checkbox from accidentally triggering folio click
-    if (musicOptInLabel) {
-      musicOptInLabel.addEventListener('click', (event) => {
-        event.stopPropagation();
-      });
-    }
-
     if (openBtn) {
       openBtn.addEventListener('click', (event) => {
         event.stopPropagation();
@@ -563,13 +656,17 @@ const EnvelopeExperience = (() => {
 })();
 
 /* ==========================================================================
-   6. LIVE COUNTDOWN & AUTOMATIC WEDDING-DAY CELEBRATION MESSAGE
+   6. TWO-STAGE LIVE COUNTDOWN (ENGAGEMENT JAN 13 -> MARRIAGE JAN 17)
    ========================================================================== */
 
 const WeddingCountdown = (() => {
+  const eyebrowEl = document.getElementById('countdownEyebrow');
+  const activeStageBadge = document.getElementById('countdownStageBadge');
   const timerGrid = document.getElementById('countdownTimer');
   const previewNote = document.getElementById('countdownPreviewNote');
   const weddingDayBanner = document.getElementById('weddingDayBanner');
+  const bannerTitle = document.getElementById('weddingDayTitle');
+  const bannerText = document.getElementById('weddingDayText');
 
   const daysEl = document.getElementById('countdownDays');
   const hoursEl = document.getElementById('countdownHours');
@@ -578,28 +675,71 @@ const WeddingCountdown = (() => {
 
   let intervalId = null;
 
-  function resolveTargetDate() {
+  function resolveCountdownStage() {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('preview') === 'wedding-day') {
-      return { targetMs: Date.now() - 1000, isPreview: false };
+    const previewMode = params.get('preview');
+    const eng = WEDDING_CONFIG.events.engagement;
+    const mar = WEDDING_CONFIG.events.marriage;
+
+    if (previewMode === 'wedding-day') {
+      return { stage: 'wedding-day', targetMs: Date.now() - 1000, isPreview: false };
+    }
+    if (previewMode === 'marriage-countdown') {
+      const marMs = Date.parse(mar.dateISO);
+      return {
+        stage: 'marriage',
+        targetMs: !Number.isNaN(marMs) && marMs > Date.now() ? marMs : Date.now() + 4 * 86400 * 1000,
+        isPreview: false
+      };
     }
 
-    const configuredISO = WEDDING_CONFIG.event.weddingDateISO;
-    if (configuredISO) {
-      const parsed = Date.parse(configuredISO);
-      if (!Number.isNaN(parsed)) {
-        return { targetMs: parsed, isPreview: false };
+    const engMs = Date.parse(eng.dateISO || '');
+    const marMs = Date.parse(mar.dateISO || '');
+    const now = Date.now();
+
+    if (!Number.isNaN(engMs) && now < engMs) {
+      return { stage: 'engagement', targetMs: engMs, isPreview: false };
+    }
+    if (!Number.isNaN(marMs) && now < marMs) {
+      return { stage: 'marriage', targetMs: marMs, isPreview: false };
+    }
+    if (!Number.isNaN(marMs) || !Number.isNaN(engMs)) {
+      return { stage: 'wedding-day', targetMs: now - 1000, isPreview: false };
+    }
+
+    const thirtyDaysMs = (30 * 24 * 60 * 60 + 5 * 60 * 60 + 18 * 60) * 1000;
+    return { stage: 'engagement', targetMs: now + thirtyDaysMs, isPreview: true };
+  }
+
+  function applyStageCopy(stage) {
+    const eng = WEDDING_CONFIG.events.engagement;
+    const mar = WEDDING_CONFIG.events.marriage;
+
+    if (stage === 'engagement') {
+      if (eyebrowEl) eyebrowEl.textContent = 'Counting Down to the Engagement';
+      if (activeStageBadge) {
+        activeStageBadge.textContent = `Next Celebration · ${eng.title} on ${eng.dateDisplay} at ${eng.venueFull}`;
+        activeStageBadge.hidden = false;
+      }
+    } else if (stage === 'marriage') {
+      if (eyebrowEl) eyebrowEl.textContent = 'Counting Down to Holy Matrimony';
+      if (activeStageBadge) {
+        activeStageBadge.textContent = `Next Celebration · ${mar.title} (${mar.subtitle}) on ${mar.dateDisplay}`;
+        activeStageBadge.hidden = false;
       }
     }
-
-    // Dynamic preview offset (no fake date displayed anywhere on page)
-    const thirtyDaysMs = (30 * 24 * 60 * 60 + 5 * 60 * 60 + 18 * 60) * 1000;
-    return { targetMs: Date.now() + thirtyDaysMs, isPreview: true };
   }
 
   function showWeddingDayState() {
+    if (eyebrowEl) eyebrowEl.textContent = 'The Blessed Day Has Arrived';
+    if (activeStageBadge) activeStageBadge.hidden = true;
     if (timerGrid) timerGrid.hidden = true;
     if (previewNote) previewNote.hidden = true;
+    if (bannerTitle) bannerTitle.textContent = 'By God’s Grace — Today Is Our Wedding Day';
+    if (bannerText) {
+      bannerText.textContent =
+        '“This is the day that the Lord has made; let us rejoice and be glad in it.” — Psalm 118:24. We cannot wait to welcome you and celebrate together.';
+    }
     if (weddingDayBanner) weddingDayBanner.hidden = false;
     if (intervalId) {
       window.clearInterval(intervalId);
@@ -612,20 +752,33 @@ const WeddingCountdown = (() => {
   }
 
   function init() {
-    const { targetMs, isPreview } = resolveTargetDate();
+    let current = resolveCountdownStage();
 
     if (previewNote) {
-      previewNote.hidden = !isPreview;
+      previewNote.hidden = !current.isPreview;
     }
 
+    if (current.stage === 'wedding-day') {
+      showWeddingDayState();
+      return;
+    }
+
+    applyStageCopy(current.stage);
+
     function renderTick() {
-      const remainingMs = targetMs - Date.now();
+      let remainingMs = current.targetMs - Date.now();
       if (remainingMs <= 0) {
-        showWeddingDayState();
-        return;
+        // Automatically advance from Engagement countdown to Marriage countdown
+        current = resolveCountdownStage();
+        if (current.stage === 'wedding-day') {
+          showWeddingDayState();
+          return;
+        }
+        applyStageCopy(current.stage);
+        remainingMs = current.targetMs - Date.now();
       }
 
-      const totalSeconds = Math.floor(remainingMs / 1000);
+      const totalSeconds = Math.max(0, Math.floor(remainingMs / 1000));
       const days = Math.floor(totalSeconds / 86400);
       const hours = Math.floor((totalSeconds % 86400) / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -638,9 +791,7 @@ const WeddingCountdown = (() => {
     }
 
     renderTick();
-    if (targetMs > Date.now()) {
-      intervalId = window.setInterval(renderTick, 1000);
-    }
+    intervalId = window.setInterval(renderTick, 1000);
   }
 
   return { init };
@@ -698,41 +849,53 @@ const VenueAndShare = (() => {
     });
   }
 
-  function initAddToCalendar() {
-    const calBtn = document.getElementById('addToCalendarBtn');
-    if (!calBtn) return;
+  function openGoogleCalendarEvent(eventConfig, label) {
+    const startISO = eventConfig.dateISO;
+    if (!startISO) {
+      ToastManager.show('Set the event dateISO in js/script.js to enable Add to Google Calendar.');
+      return;
+    }
 
-    calBtn.addEventListener('click', () => {
-      const startISO = WEDDING_CONFIG.event.weddingDateISO;
-      if (!startISO) {
-        ToastManager.show('Set weddingDateISO in js/script.js to enable Add to Google Calendar.');
-        return;
-      }
+    const startUtc = formatCalendarDateUTC(startISO);
+    const endUtc = eventConfig.endISO
+      ? formatCalendarDateUTC(eventConfig.endISO)
+      : formatCalendarDateUTC(new Date(Date.parse(startISO) + 3 * 3600 * 1000).toISOString());
 
-      const startUtc = formatCalendarDateUTC(startISO);
-      const endUtc = WEDDING_CONFIG.event.weddingEndISO
-        ? formatCalendarDateUTC(WEDDING_CONFIG.event.weddingEndISO)
-        : formatCalendarDateUTC(new Date(Date.parse(startISO) + 3 * 3600 * 1000).toISOString());
+    if (!startUtc || !endUtc) {
+      ToastManager.show('Please check the event dateISO format in js/script.js.');
+      return;
+    }
 
-      if (!startUtc || !endUtc) {
-        ToastManager.show('Please check the weddingDateISO format in js/script.js.');
-        return;
-      }
-
-      const params = new URLSearchParams({
-        action: 'TEMPLATE',
-        text: `Holy Matrimony of ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName}`,
-        dates: `${startUtc}/${endUtc}`,
-        details: WEDDING_CONFIG.messages.invitation,
-        location: WEDDING_CONFIG.venue.displayFull
-      });
-
-      window.open(
-        `https://calendar.google.com/calendar/render?${params.toString()}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: `${label} of ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName}`,
+      dates: `${startUtc}/${endUtc}`,
+      details: WEDDING_CONFIG.messages.invitation,
+      location: eventConfig.venueFull || WEDDING_CONFIG.venue.displayFull
     });
+
+    window.open(
+      `https://calendar.google.com/calendar/render?${params.toString()}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  }
+
+  function initAddToCalendar() {
+    const engCalBtn = document.getElementById('addEngagementCalBtn');
+    const marCalBtn = document.getElementById('addMarriageCalBtn');
+
+    if (engCalBtn) {
+      engCalBtn.addEventListener('click', () => {
+        openGoogleCalendarEvent(WEDDING_CONFIG.events.engagement, 'Engagement');
+      });
+    }
+
+    if (marCalBtn) {
+      marCalBtn.addEventListener('click', () => {
+        openGoogleCalendarEvent(WEDDING_CONFIG.events.marriage, 'Marriage (Holy Matrimony)');
+      });
+    }
   }
 
   function initSharing() {
@@ -744,8 +907,10 @@ const VenueAndShare = (() => {
     const emailLink = document.getElementById('shareEmailLink');
 
     const canonicalUrl = getCanonicalUrl();
-    const shareTitle = `Wedding Invitation — ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName}`;
-    const shareText = `With the blessings of Almighty God, you are warmly invited to the Holy Matrimony of ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName} on ${WEDDING_CONFIG.event.dateDisplay} at ${WEDDING_CONFIG.venue.displayFull}.`;
+    const eng = WEDDING_CONFIG.events.engagement;
+    const mar = WEDDING_CONFIG.events.marriage;
+    const shareTitle = `Engagement & Marriage Invitation — ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName}`;
+    const shareText = `With the blessings of Almighty God, you are warmly invited to the Engagement (${eng.dateDisplay} at ${eng.venueFull}) and Marriage (${mar.dateDisplay}) of ${WEDDING_CONFIG.couple.brideName} & ${WEDDING_CONFIG.couple.groomName}.`;
 
     if (whatsappLink) {
       whatsappLink.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${canonicalUrl}`)}`;
